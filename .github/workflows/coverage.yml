@@ -1,0 +1,46 @@
+name: Testing 03 - coverage
+
+on:
+  push:
+    paths:
+      - 'Testing/03_coverage/**'
+      - '.github/workflows/coverage.yml'
+  pull_request:
+    paths:
+      - 'Testing/03_coverage/**'
+      - '.github/workflows/coverage.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Testing/03_coverage
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14.7'
+          cache: pip
+          cache-dependency-path: Testing/03_coverage/requirements-dev.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Run tests and require 95 percent coverage
+        run: >-
+          python -m pytest test_app.py test_unittest.py -v
+          --cov=app --cov-branch --cov-fail-under=95
+          --cov-report=term-missing --cov-report=html
+          --cov-report=xml:results/coverage.xml
+      - name: Upload coverage reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: testing-03-coverage
+          path: |
+            Testing/03_coverage/htmlcov/
+            Testing/03_coverage/results/coverage.xml
+          if-no-files-found: warn

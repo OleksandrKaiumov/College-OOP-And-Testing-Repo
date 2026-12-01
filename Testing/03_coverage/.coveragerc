@@ -1,0 +1,19 @@
+[run]
+source = app
+branch = true
+relative_files = true
+omit =
+    test_*.py
+    */experiments/*
+    */.venv/*
+
+[report]
+show_missing = true
+precision = 2
+fail_under = 95
+
+[html]
+directory = htmlcov
+
+[xml]
+output = results/coverage.xml

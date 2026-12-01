@@ -1,0 +1,64 @@
+$ python -m coverage erase
+Exit code: 0
+
+$ python -m pytest -p pytest_cov test_app.py test_unittest.py -v --cov=app --cov-branch --cov-fail-under=95 --cov-report=term-missing --cov-report=html --cov-report=xml:results/coverage.xml
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Redpaw\Desktop\College-OOP-And-Testing-Repo\Testing\03_coverage\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Redpaw\Desktop\College-OOP-And-Testing-Repo\Testing\03_coverage
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collecting ... collected 18 items
+
+test_app.py::test_get_angles[square] PASSED                              [  5%]
+test_app.py::test_get_angles[rectangle] PASSED                           [ 11%]
+test_app.py::test_get_angles[triangle] PASSED                            [ 16%]
+test_app.py::test_saved_attributes[1] PASSED                             [ 22%]
+test_app.py::test_saved_attributes[5] PASSED                             [ 27%]
+test_app.py::test_saved_attributes[100] PASSED                           [ 33%]
+test_app.py::test_invalid_length[0] PASSED                               [ 38%]
+test_app.py::test_invalid_length[-1] PASSED                              [ 44%]
+test_app.py::test_invalid_type[\u043a\u043e\u043b\u043e] PASSED          [ 50%]
+test_app.py::test_invalid_type[] PASSED                                  [ 55%]
+test_app.py::test_unknown_type_uses_fallback PASSED                      [ 61%]
+test_unittest.py::TestFigure::test_invalid_length 
+test_unittest.py::TestFigure::test_invalid_length PASSED                 [ 66%]
+test_unittest.py::TestFigure::test_invalid_type 
+test_unittest.py::TestFigure::test_invalid_type PASSED                   [ 72%]
+test_unittest.py::TestFigure::test_rectangle_has_four_angles PASSED      [ 77%]
+test_unittest.py::TestFigure::test_saved_attributes 
+test_unittest.py::TestFigure::test_saved_attributes PASSED               [ 83%]
+test_unittest.py::TestFigure::test_square_has_four_angles PASSED         [ 88%]
+test_unittest.py::TestFigure::test_triangle_has_three_angles PASSED      [ 94%]
+test_unittest.py::TestFigure::test_unknown_type_uses_fallback PASSED     [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.7-final-0 _______________
+
+Name     Stmts   Miss Branch BrPart    Cover   Missing
+------------------------------------------------------
+app.py      14      0      4      0  100.00%
+------------------------------------------------------
+TOTAL       14      0      4      0  100.00%
+Coverage HTML written to dir htmlcov
+Coverage XML written to file results/coverage.xml
+Required test coverage of 95% reached. Total coverage: 100.00%
+==================== 18 passed, 7 subtests passed in 0.26s ====================
+Exit code: 0
+
+$ python -m coverage report -m
+Name     Stmts   Miss Branch BrPart    Cover   Missing
+------------------------------------------------------
+app.py      14      0      4      0  100.00%
+------------------------------------------------------
+TOTAL       14      0      4      0  100.00%
+Exit code: 0
+
+$ python -m coverage json -o results/coverage.json
+Wrote JSON report to results/coverage.json
+Exit code: 0
+
+$ python app.py
+3
+Exit code: 0
+

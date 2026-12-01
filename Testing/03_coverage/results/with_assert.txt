@@ -1,0 +1,28 @@
+$ python -m coverage erase
+Exit code: 0
+
+$ python -m coverage run --rcfile=.coveragerc -m pytest experiments/test_with_assert.py -v
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Redpaw\Desktop\College-OOP-And-Testing-Repo\Testing\03_coverage\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Redpaw\Desktop\College-OOP-And-Testing-Repo\Testing\03_coverage
+configfile: pyproject.toml
+collecting ... collected 1 item
+
+experiments/test_with_assert.py::test_angles_with_assert PASSED          [100%]
+
+============================== 1 passed in 0.09s ==============================
+Exit code: 0
+
+$ python -m coverage report --rcfile=.coveragerc -m --fail-under=0
+Name     Stmts   Miss Branch BrPart   Cover   Missing
+-----------------------------------------------------
+app.py      14      2      4      2  77.78%   13, 16
+-----------------------------------------------------
+TOTAL       14      2      4      2  77.78%
+Exit code: 0
+
+$ python -m coverage json --rcfile=.coveragerc --fail-under=0 -o results/with_assert.json
+Wrote JSON report to results/with_assert.json
+Exit code: 0
+

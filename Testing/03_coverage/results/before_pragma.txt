@@ -1,0 +1,38 @@
+$ python -m coverage erase
+Exit code: 0
+
+$ python -m coverage run --rcfile=.tmp/coverage_no_exclusions.ini -m pytest test_app.py -v
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Redpaw\Desktop\College-OOP-And-Testing-Repo\Testing\03_coverage\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Redpaw\Desktop\College-OOP-And-Testing-Repo\Testing\03_coverage
+configfile: pyproject.toml
+collecting ... collected 11 items
+
+test_app.py::test_get_angles[square] PASSED                              [  9%]
+test_app.py::test_get_angles[rectangle] PASSED                           [ 18%]
+test_app.py::test_get_angles[triangle] PASSED                            [ 27%]
+test_app.py::test_saved_attributes[1] PASSED                             [ 36%]
+test_app.py::test_saved_attributes[5] PASSED                             [ 45%]
+test_app.py::test_saved_attributes[100] PASSED                           [ 54%]
+test_app.py::test_invalid_length[0] PASSED                               [ 63%]
+test_app.py::test_invalid_length[-1] PASSED                              [ 72%]
+test_app.py::test_invalid_type[\u043a\u043e\u043b\u043e] PASSED          [ 81%]
+test_app.py::test_invalid_type[] PASSED                                  [ 90%]
+test_app.py::test_unknown_type_uses_fallback PASSED                      [100%]
+
+============================= 11 passed in 0.12s ==============================
+Exit code: 0
+
+$ python -m coverage report --rcfile=.tmp/coverage_no_exclusions.ini -m --fail-under=0
+Name     Stmts   Miss Branch BrPart   Cover   Missing
+-----------------------------------------------------
+app.py      16      1      6      1  90.91%   20
+-----------------------------------------------------
+TOTAL       16      1      6      1  90.91%
+Exit code: 0
+
+$ python -m coverage json --rcfile=.tmp/coverage_no_exclusions.ini --fail-under=0 -o results/before_pragma.json
+Wrote JSON report to results/before_pragma.json
+Exit code: 0
+

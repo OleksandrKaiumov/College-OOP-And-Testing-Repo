@@ -1,0 +1,5 @@
+[tool.pytest.ini_options]
+testpaths = ["test_app.py", "test_unittest.py"]
+pythonpath = ["."]
+addopts = "--strict-config --strict-markers"
+norecursedirs = [".venv", "experiments", "htmlcov"]
