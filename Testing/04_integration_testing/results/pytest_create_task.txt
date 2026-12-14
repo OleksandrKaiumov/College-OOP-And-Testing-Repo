@@ -1,0 +1,14 @@
+Command: python -m pytest test_app.py::test_create_task -v
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Redpaw\Desktop\College-OOP-And-Testing-Repo\Testing\04_integration_testing\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Redpaw\Desktop\College-OOP-And-Testing-Repo\Testing\04_integration_testing
+configfile: pyproject.toml
+collecting ... collected 1 item
+
+test_app.py::test_create_task PASSED                                     [100%]
+
+============================== 1 passed in 0.07s ==============================
+
+Exit code: 0

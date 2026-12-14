@@ -1,0 +1,37 @@
+Command: python -m pytest -v
+
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Redpaw\Desktop\College-OOP-And-Testing-Repo\Testing\04_integration_testing\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Redpaw\Desktop\College-OOP-And-Testing-Repo\Testing\04_integration_testing
+configfile: pyproject.toml
+testpaths: .
+collecting ... collected 23 items
+
+test_app.py::test_create_task PASSED                                     [  4%]
+test_app.py::test_get_tasks PASSED                                       [  8%]
+test_app.py::test_export_empty_tasks PASSED                              [ 13%]
+test_app.py::test_export_tasks_overwrites_corrupted_json PASSED          [ 17%]
+test_app.py::test_two_tasks_keep_insertion_order PASSED                  [ 21%]
+test_app.py::test_create_task_requires_title[empty-object] PASSED        [ 26%]
+test_app.py::test_create_task_requires_title[other-field] PASSED         [ 30%]
+test_app.py::test_invalid_title_preserves_existing_data[empty] PASSED    [ 34%]
+test_app.py::test_invalid_title_preserves_existing_data[whitespace] PASSED [ 39%]
+test_app.py::test_invalid_title_preserves_existing_data[null] PASSED     [ 43%]
+test_app.py::test_invalid_title_preserves_existing_data[number] PASSED   [ 47%]
+test_app.py::test_invalid_title_preserves_existing_data[boolean] PASSED  [ 52%]
+test_app.py::test_invalid_title_preserves_existing_data[list] PASSED     [ 56%]
+test_app.py::test_invalid_title_preserves_existing_data[object] PASSED   [ 60%]
+test_app.py::test_invalid_json_body[array] PASSED                        [ 65%]
+test_app.py::test_invalid_json_body[string] PASSED                       [ 69%]
+test_app.py::test_invalid_json_body[null] PASSED                         [ 73%]
+test_app.py::test_invalid_json_body[malformed] PASSED                    [ 78%]
+test_app.py::test_invalid_json_body[empty-body] PASSED                   [ 82%]
+test_app.py::test_title_is_trimmed_and_stored_as_text PASSED             [ 86%]
+test_app.py::test_delete_task_removes_database_row_and_export PASSED     [ 91%]
+test_app.py::test_delete_last_task_exports_empty_list PASSED             [ 95%]
+test_app.py::test_delete_missing_task_preserves_data PASSED              [100%]
+
+============================= 23 passed in 0.59s ==============================
+
+Exit code: 0
