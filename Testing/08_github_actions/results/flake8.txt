@@ -1,0 +1,6 @@
+Working directory: Testing/03_coverage
+Command: python -m flake8 app.py test_app.py test_unittest.py C:\Users\Redpaw\Desktop\College-OOP-And-Testing-Repo\Testing\08_github_actions\workflow_demo.py C:\Users\Redpaw\Desktop\College-OOP-And-Testing-Repo\Testing\08_github_actions\run_local_checks.py --count --select=E9,F63,F7,F82 --show-source --statistics
+
+0
+
+Exit code: 0

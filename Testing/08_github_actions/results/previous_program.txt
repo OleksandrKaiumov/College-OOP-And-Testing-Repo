@@ -1,0 +1,6 @@
+Working directory: Testing/03_coverage
+Command: python app.py
+
+3
+
+Exit code: 0

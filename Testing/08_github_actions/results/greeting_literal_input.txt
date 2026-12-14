@@ -1,0 +1,6 @@
+Working directory: Testing/08_github_actions
+Command: python workflow_demo.py
+
+Hello, Oleksandr; echo INJECTED $(whoami) "quoted"!
+
+Exit code: 0

@@ -1,0 +1,112 @@
+name: Testing 08 - Manual and scheduled workflow
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: 'Student name for the greeting'
+        required: true
+        default: 'Oleksandr'
+        type: string
+      run_extra:
+        description: 'Run the optional step and job'
+        required: true
+        default: true
+        type: boolean
+      upload_codecov:
+        description: 'Upload coverage after configuring CODECOV_TOKEN'
+        required: true
+        default: false
+        type: boolean
+  # Wednesday at 14:17 UTC. The final job disables this workflow after
+  # its FIRST scheduled attempt, including an unsuccessful attempt.
+  schedule:
+    - cron: '17 14 * * 3'
+
+permissions:
+  contents: read
+
+jobs:
+  greeting:
+    name: Greeting and conditional step
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - name: Send greeting
+        env:
+          # Input is data, passed through the environment, never shell code.
+          STUDENT_NAME: ${{ inputs.name || 'Oleksandr' }}
+        run: python Testing/08_github_actions/workflow_demo.py
+      - name: Optional step
+        if: ${{ inputs.run_extra == true }}
+        run: echo 'The optional step was executed.'
+
+  extra_job:
+    name: Optional job
+    needs: greeting
+    if: ${{ inputs.run_extra == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Report selected option
+        run: echo 'The optional job was executed.'
+
+  codecov:
+    name: Optional Codecov upload
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.upload_codecov == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: Testing/03_coverage
+    env:
+      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+      COVERAGE_FILE: ${{ github.workspace }}/Testing/08_github_actions/.coverage
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+    steps:
+      - name: Check Codecov configuration
+        run: |
+          if [ -z "$CODECOV_TOKEN" ]; then
+            echo '::error::Configure the CODECOV_TOKEN repository secret first.'
+            exit 1
+          fi
+        working-directory: .
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - name: Install dependencies
+        run: python -m pip install -r ../08_github_actions/requirements-dev.txt
+      - name: Generate coverage XML
+        run: >-
+          python -m pytest -p pytest_cov test_app.py test_unittest.py -v
+          --cov=app --cov-branch --cov-fail-under=95
+          --cov-report=term-missing
+          --cov-report=xml:../08_github_actions/results/ci-coverage.xml
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: Testing/08_github_actions/results/ci-coverage.xml
+          disable_search: true
+          flags: testing08
+          fail_ci_if_error: true
+
+  disable_schedule:
+    name: Disable workflow after one scheduled attempt
+    needs: [greeting, extra_job, codecov]
+    if: ${{ always() && github.event_name == 'schedule' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Disable subsequent scheduled runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow disable testing-08-manual.yml

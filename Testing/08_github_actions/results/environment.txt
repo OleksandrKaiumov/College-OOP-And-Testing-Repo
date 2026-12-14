@@ -1,0 +1,21 @@
+Working directory: Testing/08_github_actions
+Command: python -m pip list --format=freeze
+
+colorama==0.4.6
+coverage==7.18.0
+flake8==7.5.0
+iniconfig==2.3.1
+mccabe==0.7.0
+packaging==26.4
+pip==26.2.1
+pluggy==1.7.0
+pycodestyle==2.15.0
+pyflakes==4.1.0
+Pygments==2.21.0
+pytest==9.2.0
+pytest-cov==7.1.0
+
+Exit code: 0
+
+Python: 3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]
+Platform: win32

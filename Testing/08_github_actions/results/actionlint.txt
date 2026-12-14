@@ -1,0 +1,5 @@
+actionlint 1.7.12
+Command: actionlint .github/workflows/testing-08-python.yml .github/workflows/testing-08-manual.yml
+SHA256 (official Windows archive): 6E7241B51E6817EA6A047693D8E6FED13B31819C9A0DD6C5A726E1592D22F6E9
+
+Exit code: 0
